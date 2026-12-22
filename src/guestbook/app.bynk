@@ -35,10 +35,10 @@ agent Guestbook {
 
 service api from http {
 	--- Sign a guestbook. The body is checked against `Entry` before this runs.
-	on POST("/books/:book/entries") (
-		book: BookName,
-		body: Entry
-	) -> Effect[HttpResult[Entry]] by Visitor {
+	on POST("/books/:book/entries") (book: BookName, body: Entry)
+		-> Effect[HttpResult[Entry]]
+		by Visitor
+	{
 		do Guestbook(book).sign(body)
 		Created(body)
 	}
